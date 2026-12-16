@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferreira Family - Start Here</title>
+<style>
+:root{--bg:#F7F9F8;--card:#fff;--ink:#0B2E2B;--soft:#4E5F5C;--line:#DCEBE9;--teal:#13605B;--teal-l:#EFF6F5;--tang:#C24E12;--tang-l:#FFF4EC;--pen:#E36A24;--fr:#1F2F4D;--ok:#2F6B45;--ok-l:#E6F3EB;--warn:#8a5a12;--warn-l:#FBF1DE;--warn-ink:#5c3c0a;--ok-ink:#1F4A30;--info-ink:#0F403C;--on:#fff;--k:#EEF3F2;
+  --sans:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;--hand:Segoe Print,Bradley Hand,Chalkboard SE,Comic Sans MS,cursive}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0D1716;--card:#14201F;--ink:#E6EFED;--soft:#A9B8B6;--line:#24312F;--teal:#4FA89F;--teal-l:#172B29;--tang:#EE8440;--tang-l:#2A1C13;--pen:#F4A56E;--fr:#8FA6D6;--ok-l:#12301F;--warn-l:#33270A;--warn-ink:#F2D49A;--ok-ink:#A9E0BF;--info-ink:#BBD7D4;--on:#0D1716;--k:#1D2A28}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
+.w{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.015em;line-height:1.25}
+h1{font-size:1.95rem;margin:0 0 6px}
+h2{font-size:1.35rem;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+h3{font-size:1.08rem;margin:16px 0 6px}
+.lead{color:var(--soft);margin:0 0 18px}
+.pen{font-family:var(--hand);color:var(--pen);font-size:1.15rem;line-height:1.2;display:inline-block;transform:rotate(-2deg);font-weight:400}
+svg.ink{overflow:visible;fill:none;stroke:var(--pen);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+svg.ink path{vector-effect:non-scaling-stroke}
+.mark{position:relative;display:inline-block;color:var(--teal)}
+.mark svg{position:absolute;left:-2%;bottom:-10px;width:104%;height:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.theme{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .85rem var(--sans);cursor:pointer}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--teal);color:var(--on);font:700 1rem/32px var(--sans);text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin:0 0 18px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.nav a{font-size:.9rem;color:var(--teal);background:var(--teal-l);border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 18px;font:700 .98rem var(--sans);text-decoration:none;cursor:pointer;color:var(--on);background:var(--teal)}
+.btn.tang{background:var(--tang)}
+.btn.navy{background:var(--fr)}
+.btn.ghost{background:var(--card);color:var(--teal);border:1.5px solid var(--teal)}
+.btn:focus-visible,select:focus-visible,.theme:focus-visible{outline:3px solid #F4A56E;outline-offset:2px}
+.tool{display:block;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:14px 16px;margin:0 0 12px;background:var(--card)}
+.tool.c{border-left-color:var(--fr)}
+.tool b{font-size:1.1rem}
+.tool p{margin:4px 0 10px;color:var(--soft);font-size:.95rem}
+.me{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--tang-l);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.me label{font-weight:700}
+select{font:1rem var(--sans);padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.save{display:flex;flex-direction:column;gap:10px;position:relative}
+.save .big{justify-content:center;font-size:1.05rem;padding:14px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:4px}
+.grid .btn{justify-content:center;font-size:.92rem;padding:10px 12px}
+.hint{font-size:.9rem;color:var(--soft);margin:6px 0 0}
+ol,ul{padding-left:22px;margin:6px 0 4px}
+li{margin:0 0 7px}
+ul.ticks{list-style:none;padding-left:0}
+ul.ticks li{display:flex;gap:10px;align-items:flex-start}
+ul.ticks svg{flex:none;width:17px;height:15px;margin-top:5px}
+.tabs{display:flex;gap:6px;margin:4px 0 10px;flex-wrap:wrap}
+.tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font:600 .92rem var(--sans);color:var(--soft);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.pane[hidden]{display:none}
+.box{border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:.95rem}
+.box.ok{background:var(--ok-l);color:var(--ok-ink)}
+.box.warn{background:var(--warn-l);color:var(--warn-ink)}
+.box.info{background:var(--teal-l);color:var(--info-ink)}
+.k{display:inline-block;background:var(--k);border:1px solid var(--line);border-radius:6px;padding:0 6px;font-weight:700;font-size:.92em;white-space:nowrap}
+.foot{color:var(--soft);font-size:.85rem;text-align:center;margin-top:26px}
+.foot .pen{display:block;margin-bottom:4px}
+@media print{.nav,.btn,.tabs,.me,.theme{display:none!important}.pane[hidden]{display:block}.card{break-inside:avoid}}
+</style>
+<script>try{if(localStorage.getItem('ll_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body>
+<div class="w">
+
+<div class="top">
+  <span class="pen">From us, for us x</span>
+  <button class="theme" id="themeBtn" type="button">&#127769; Dark</button>
+</div>
+<h1>Ferreira Family - <span class="mark">Start Here<svg class="ink" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 50 6, 120 3, 197 9"/><path d="M22 17 C 80 12, 140 12, 182 15"/></svg></span></h1>
+<p class="lead" style="margin-top:16px">Our family's important information, in one place. If something happens to one of us, the others know exactly what to do and where to look.</p>
+
+<nav class="nav" aria-label="Sections">
+  <a href="#tools">Our 2 tools</a>
+  <a href="#setup">Set up once</a>
+  <a href="#change">After every change</a>
+  <a href="#happens">If something happens</a>
+  <a href="#rules">Golden rules</a>
+</nav>
+
+<!-- WHO AM I + SAVE BUTTONS -->
+<section class="card" aria-labelledby="saveT">
+  <h2 id="saveT">Our family Drive</h2>
+  <div class="me">
+    <label for="who">I am:</label>
+    <select id="who">
+      <option value="">Choose your name</option>
+      <option value="Felicia">Felicia</option>
+      <option value="Hennie">Hennie</option>
+      <option value="Calista">Calista</option>
+      <option value="Danica">Danica</option>
+    </select>
+    <span class="hint" style="margin:0">This page remembers your choice on this phone.</span>
+  </div>
+  <div class="save">
+    <a id="mySave" class="btn tang big" href="https://drive.google.com/drive/folders/1PlE3eNRhVcMuOBWcgV1tCkWRbXepsRYP" target="_blank" rel="noopener">&#128190; Save to my folder</a>
+    <a class="btn big" href="https://drive.google.com/drive/folders/1PlE3eNRhVcMuOBWcgV1tCkWRbXepsRYP" target="_blank" rel="noopener">&#128193; Open the whole family folder</a>
+  </div>
+  <h3>Everyone's folders</h3>
+  <div class="grid">
+    <a class="btn ghost" data-folder="Felicia" href="https://drive.google.com/drive/folders/1GrxWJtu2wxoQ0B1HLwBxqe7R36exg-jN" target="_blank" rel="noopener">Felicia</a>
+    <a class="btn ghost" data-folder="Hennie" href="https://drive.google.com/drive/folders/1FXKmb3f8sfxhWOgM70EGRd2XOOsxjg2Q" target="_blank" rel="noopener">Hennie</a>
+    <a class="btn ghost" data-folder="Calista" href="https://drive.google.com/drive/folders/1NWnAXwETBTs6R6uL9oi22NWzKC5OfglR" target="_blank" rel="noopener">Calista</a>
+    <a class="btn ghost" data-folder="Danica" href="https://drive.google.com/drive/folders/18u0kdb3_3O2bpl6_StpXhjOsAcWWrDEP" target="_blank" rel="noopener">Danica</a>
+    <a class="btn ghost" href="https://drive.google.com/drive/folders/13W8hWrbCq3OnYaCO3-nKxLG27IcVpsQs" target="_blank" rel="noopener">Important papers</a>
+  </div>
+  <p class="hint">The folders open in Google Drive. Sign in with our <b>family Google account</b> if Drive asks.</p>
+  <div class="box info"><b>Done once (Felicia):</b> in Drive, open the family folder, tap <span class="k">&#8942;</span> next to its name, then <b>Organise</b> (or <b>Add shortcut</b>), then <b>My Drive</b>. Now the folder shows in <b>My Drive</b> on every phone that uses our family account, so it is easy to pick when you save.</div>
+</section>
+
+<!-- TOOLS -->
+<section class="card" id="tools" aria-labelledby="toolsT">
+  <h2 id="toolsT">Our 2 tools</h2>
+  <div class="tool">
+    <b>Life &amp; Legacy Vault</b>
+    <p>The full record: people, documents, banks, investments, insurance, our homes, digital life, wishes and letters.</p>
+    <a class="btn" href="https://thesnagtag-coder.github.io/lf6w2n8t/" target="_blank" rel="noopener">Open Life &amp; Legacy</a>
+  </div>
+  <div class="tool c">
+    <b>Family Ready Complete</b>
+    <p>The short emergency file: who to call, medicines, where everything is kept, and the water, power and gas shut-offs. Done in 7 short days.</p>
+    <a class="btn navy" href="https://thesnagtag-coder.github.io/fc5k8r2m/" target="_blank" rel="noopener">Open Family Ready</a>
+  </div>
+  <p class="hint">Each of us fills in <b>our own</b> information, on our own phone or computer.</p>
+</section>
+
+<!-- SETUP -->
+<section class="card" id="setup" aria-labelledby="setupT">
+  <h2 id="setupT"><span class="num">1</span>Set up once (5 minutes)</h2>
+  <div class="tabs" role="tablist" aria-label="Phone type">
+    <button role="tab" aria-selected="true" data-tab="and">Android</button>
+    <button role="tab" aria-selected="false" data-tab="ios">iPhone</button>
+    <button role="tab" aria-selected="false" data-tab="pc">Computer</button>
+  </div>
+  <div class="pane" data-pane="and">
+    <ol>
+      <li>Tap <b>Open Life &amp; Legacy</b> above. It opens in Chrome.</li>
+      <li>Tap the <span class="k">&#8942;</span> 3 dots (top right), then <b>Add to home screen</b>, then <b>Install</b>.</li>
+      <li>Do the same for <b>Family Ready</b>.</li>
+      <li>From now on, always open them from the <b>icons on your home screen</b>.</li>
+    </ol>
+  </div>
+  <div class="pane" data-pane="ios" hidden>
+    <ol>
+      <li>Open this page in <b>Safari</b> (not WhatsApp's own browser).</li>
+      <li>Tap <b>Open Life &amp; Legacy</b>, then the <b>Share</b> icon (a box with an arrow up).</li>
+      <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>. Do the same for <b>Family Ready</b>.</li>
+      <li>Always open them from the <b>icons on your home screen</b>.</li>
+    </ol>
+    <div class="box warn"><b>iPhone note:</b> Safari can delete saved information if you do not open the tool for about a week. That is why the backup to Drive (step 2) is so important.</div>
+  </div>
+  <div class="pane" data-pane="pc" hidden>
+    <ol>
+      <li>Open the links above in <b>Chrome</b> or <b>Edge</b>.</li>
+      <li>Click the <b>Install</b> icon in the address bar, or bookmark both pages.</li>
+      <li>Always use the <b>same browser</b> on this computer.</li>
+    </ol>
+  </div>
+  <h3>Then, the first time you open each tool</h3>
+  <ol>
+    <li>Read the short message about saving, tick the box, tap <b>Continue</b>.</li>
+    <li>Life &amp; Legacy: tap <b>Open My Vault</b> and start with <b>Personal Profiles</b>.</li>
+    <li>Family Ready: tap <b>Start Day 1</b>. One short day at a time.</li>
+    <li>Do a little at a time. It saves on your phone as you type.</li>
+    <li>Like a dark screen? In Life &amp; Legacy, tap <span class="k">&#127769; Dark</span> at the top. Your phone remembers it.</li>
+  </ol>
+</section>
+
+<!-- AFTER EVERY CHANGE -->
+<section class="card" id="change" aria-labelledby="changeT">
+  <h2 id="changeT"><span class="num">2</span>After every change: save to Drive</h2>
+  <p>Your information lives on <b>your phone only</b>. A copy in our family Drive means nothing gets lost and the others can find it.</p>
+
+  <h3>Life &amp; Legacy, on a phone</h3>
+  <ol>
+    <li>Tap <span class="k">&#128190; Backup Now</span>.</li>
+    <li>Tap <b>Share backup</b>.</li>
+    <li>Choose <b>Drive</b> (Google Drive).</li>
+    <li>Check the <b>account</b> at the top is our family account.</li>
+    <li>Under <b>Folder</b>, tap <b>My Drive</b>, then <b>Ons Life &amp; Legacy Folder</b>, then <b>your name</b>. Tap <b>Save</b>.</li>
+  </ol>
+
+  <h3>Life &amp; Legacy, on a computer</h3>
+  <ol>
+    <li>Click <span class="k">&#128190; Backup Now</span>, then choose where to save. It goes to <b>Downloads</b>.</li>
+    <li>Click <b>Save to my folder</b> at the top of this page.</li>
+    <li>In Drive, click <b>New</b>, then <b>File upload</b>, and pick the newest backup file from Downloads.</li>
+  </ol>
+
+  <h3>Family Ready Complete</h3>
+  <ol>
+    <li>Tap <span class="k">&#8679; Share &amp; Backup</span>, then save the <b>backup file</b>.</li>
+    <li>Also tap <b>Print / PDF</b>, choose <b>The Fridge Sheet only</b>, and save it as a PDF.</li>
+    <li>Tap <b>Save to my folder</b> at the top of this page, then <b>+ New</b> (or <b>+</b> on a phone) and <b>Upload</b> both files.</li>
+  </ol>
+
+  <h3>Once a month: a copy everyone can read</h3>
+  <ol>
+    <li>In Life &amp; Legacy, tap <span class="k">&#128190; Backup Now</span>, then <b>Send a filled copy</b>.</li>
+    <li>Save it in <b>your folder</b>, the same way as above.</li>
+  </ol>
+  <div class="box ok"><b>Easy rule:</b> changed something? Back it up to your folder before you close the app. The file name has the date in it, so the newest one is easy to find.</div>
+</section>
+
+<!-- IF SOMETHING HAPPENS -->
+<section class="card" id="happens" aria-labelledby="happT">
+  <h2 id="happT"><span class="num">3</span>If something happens to one of us</h2>
+  <ol>
+    <li>Stay calm. Everything is in the family Drive.</li>
+    <li>Open <b>their folder</b> using the buttons at the top of this page.</li>
+    <li>Look for their newest <b>filled copy</b> (the file ending in <b>.html</b>, newest date).</li>
+    <li>Download it, then open it. It works best on a <b>computer</b> or an <b>Android phone</b>. Everything they wrote is in there.</li>
+    <li>Also open their <b>Fridge Sheet PDF</b> for who to call first.</li>
+    <li>Wills, IDs and policies are scanned in <b>Important papers</b>.</li>
+  </ol>
+  <div class="box warn"><b>Do not</b> use "Restore a backup" with someone else's backup file in <b>your own</b> app. It replaces your own information. Use their <b>filled copy</b> instead.</div>
+</section>
+
+<!-- RULES -->
+<section class="card" id="rules" aria-labelledby="rulesT">
+  <h2 id="rulesT"><span class="num">4</span>Our golden rules</h2>
+  <ul class="ticks">
+    <li><svg class="ink" viewBox="0 0 18 16" aria-hidden="true"><path d="M2 9 L7 14 L16 2"/></svg><span><b>Never</b> type passwords, PINs, full account numbers or crypto recovery phrases into any tool. Write only <b>where</b> they are kept.</span></li>
+    <li><svg class="ink" viewBox="0 0 18 16" aria-hidden="true"><path d="M2 9 L7 14 L16 2"/></svg><span>Each person fills in <b>their own</b> information only.</span></li>
+    <li><svg class="ink" viewBox="0 0 18 16" aria-hidden="true"><path d="M2 9 L7 14 L16 2"/></svg><span>Save in <b>your own folder</b> only. Do not delete anyone else's files.</span></li>
+    <li><svg class="ink" viewBox="0 0 18 16" aria-hidden="true"><path d="M2 9 L7 14 L16 2"/></svg><span>Keep at least your <b>3 newest</b> backups. Older ones may be deleted.</span></li>
+    <li><svg class="ink" viewBox="0 0 18 16" aria-hidden="true"><path d="M2 9 L7 14 L16 2"/></svg><span>Scans of wills, IDs, policies and title deeds go in <b>Important papers</b>.</span></li>
+    <li><svg class="ink" viewBox="0 0 18 16" aria-hidden="true"><path d="M2 9 L7 14 L16 2"/></svg><span>Every <b>3 months</b>: open both tools, check everything is still right, and back up. Set a phone reminder now.</span></li>
+  </ul>
+  <div class="box info">Questions or stuck? Ask Felicia.</div>
+</section>
+
+<p class="foot"><span class="pen">Love you all x</span>Ferreira family guide &middot; updated 16 December 2026</p>
+</div>
+
+<script>
+(function(){
+  var KEY='ferreira_guide_who';
+  var sel=document.getElementById('who');
+  var mySave=document.getElementById('mySave');
+  var family='https://drive.google.com/drive/folders/1PlE3eNRhVcMuOBWcgV1tCkWRbXepsRYP';
+  function folderFor(n){var a=document.querySelector('[data-folder="'+n+'"]');return a?a.href:'';}
+  function apply(n){
+    var url=n?folderFor(n):'';
+    mySave.href=url||family;
+    mySave.innerHTML=n?'&#128190; Save to '+n+'\'s folder':'&#128190; Choose your name above first';
+    if(!n){mySave.setAttribute('aria-disabled','true');}else{mySave.removeAttribute('aria-disabled');}
+  }
+  mySave.addEventListener('click',function(e){if(!sel.value){e.preventDefault();sel.focus();}});
+  var saved='';try{saved=localStorage.getItem(KEY)||'';}catch(e){}
+  if(saved){sel.value=saved;}
+  apply(sel.value);
+  sel.addEventListener('change',function(){try{localStorage.setItem(KEY,sel.value);}catch(e){}apply(sel.value);});
+  var tabs=document.querySelectorAll('[data-tab]');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');});
+    document.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.getAttribute('data-pane')!==t.getAttribute('data-tab');});
+  });});
+  var tb=document.getElementById('themeBtn');
+  function lbl(){var d=document.documentElement.getAttribute('data-theme')==='dark';tb.innerHTML=d?'&#9728;&#65039; Light':'&#127769; Dark';}
+  tb.addEventListener('click',function(){var r=document.documentElement,d=r.getAttribute('data-theme')!=='dark';if(d){r.setAttribute('data-theme','dark');}else{r.removeAttribute('data-theme');}try{localStorage.setItem('ll_theme',d?'dark':'light');}catch(e){}lbl();});
+  lbl();
+  if(/iPhone|iPad/.test(navigator.userAgent)){document.querySelector('[data-tab="ios"]').click();}
+  else if(!/Android/.test(navigator.userAgent)){document.querySelector('[data-tab="pc"]').click();}
+})();
+</script>
+</body>
+</html>
